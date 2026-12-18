@@ -1,0 +1,17 @@
+/* grid-template-columns is generated from config/grid.ts (see ProductGrid.tsx). */
+.grid {
+  display: grid;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  min-width: 0;
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
+  min-width: 0;
+}

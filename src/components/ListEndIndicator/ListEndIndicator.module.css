@@ -1,0 +1,98 @@
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 80px;
+  margin-top: var(--gap);
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--color-border);
+  border-top-color: var(--color-text);
+  border-radius: 50%;
+  visibility: hidden;
+}
+
+.spinner[data-active="true"] {
+  visibility: visible;
+  animation: spin 700ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner[data-active="true"] {
+    animation-duration: 2s;
+  }
+}
+
+.end {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: calc(var(--gap) * 2);
+  padding-bottom: var(--gap);
+  text-align: center;
+}
+
+/* Horizontal rule with the icon in the middle. */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  color: var(--color-text);
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.icon {
+  width: 28px;
+  height: 28px;
+}
+
+.title {
+  margin: 12px 0 2px;
+  font-weight: 600;
+}
+
+.subtitle {
+  margin: 0 0 12px;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.backToTop {
+  padding: 8px 18px;
+  border: 1.5px solid var(--color-text);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.backToTop:hover {
+  background: rgb(0 0 0 / 5%);
+}
+
+.backToTop:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
